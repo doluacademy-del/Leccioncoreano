@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Examen Coreano - Vitamin Korean 1</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  max-width: 900px;
+  margin: auto;
+}
+h1, h2 {
+  color: #2c3e50;
+}
+.question {
+  margin-bottom: 30px;
+}
+.draggable {
+  background: #ecf0f1;
+  padding: 8px;
+  width: 120px;
+  margin: 5px;
+  cursor: grab;
+}
+.dropzone {
+  border: 2px dashed #7f8c8d;
+  padding: 15px;
+  width: 150px;
+  margin-top: 10px;
+}
+img.option {
+  width: 120px;
+  margin: 5px;
+  cursor: pointer;
+  border: 3px solid transparent;
+}
+img.selected {
+  border: 3px solid green;
+}
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Examen de Coreano – Nivel 1</h1>
+<p><b>Libro:</b> Vitamin Korean 1 (Unidad 1 + 2)</p>
+
+<hr>
+
+<!-- PREGUNTA 1 -->
+<div class="question">
+<p>1. ¿Qué significa <b>안녕하세요</b>?</p>
+<input type="radio" name="q1" value="1"> Hola<br>
+<input type="radio" name="q1" value="0"> Gracias<br>
+<input type="radio" name="q1" value="0"> Adiós
+</div>
+
+<!-- PREGUNTA 2 -->
+<div class="question">
+<p>2. Complete la oración:</p>
+<p>저는 학생____.</p>
+<select id="q2">
+<option value="">Selecciona</option>
+<option value="1">이에요</option>
+<option value="0">을</option>
+</select>
+</div>
+
+<!-- PREGUNTA 3 -->
+<div class="question">
+<p>3. Arrastra la traducción correcta:</p>
+<div class="draggable" draggable="true" id="hola">Hola</div>
+<div class="dropzone" id="drop1">안녕하세요</div>
+</div>
+
+<!-- PREGUNTA 4 -->
+<div class="question">
+<p>4. Une la palabra con su significado:</p>
+<select id="q4">
+<option value="">Selecciona</option>
+<option value="1">학생 - estudiante</option>
+<option value="0">학생 - profesor</option>
+</select>
+</div>
+
+<!-- PREGUNTA 5 -->
+<div class="question">
+<p>5. Ordena la oración correctamente:</p>
+<p>(저는 / 이에요 / 민수)</p>
+<input id="q5" placeholder="Escribe la oración completa">
+</div>
+
+<!-- PREGUNTA 6 -->
+<div class="question">
+<p>6. Escucha el audio y selecciona la imagen correcta:</p>
+<audio controls>
+  <source src="audio_hola.mp3" type="audio/mpeg">
+</audio><br><br>
+
+<img src="hola.png" class="option" onclick="selectImg(this,true)">
+<img src="gracias.png" class="option" onclick="selectImg(this,false)">
+</div>
+
+<!-- PREGUNTA 7 -->
+<div class="question">
+<p>7. ¿Cuál partícula es correcta?</p>
+<p>저___ 민수예요.</p>
+<select id="q7">
+<option value="">Selecciona</option>
+<option value="1">는</option>
+<option value="0">를</option>
+</select>
+</div>
+
+<!-- PREGUNTA 8 -->
+<div class="question">
+<p>8. Dictado: escucha y escribe la palabra</p>
+<audio controls>
+  <source src="audio_estudiante.mp3" type="audio/mpeg">
+</audio><br><br>
+<input id="q8">
+</div>
+
+<button onclick="calcular()">Enviar examen</button>
+
+<h2 id="resultado"></h2>
+
+<script>
+let score = 0;
+let imgCorrect = false;
+
+function selectImg(el, correct) {
+  document.querySelectorAll("img.option").forEach(i => i.classList.remove("selected"));
+  el.classList.add("selected");
+  imgCorrect = correct;
+}
+
+document.getElementById("hola").addEventListener("dragstart", e => {
+  e.dataTransfer.setData("text", "hola");
+});
+
+document.getElementById("drop1").addEventListener("dragover", e => e.preventDefault());
+document.getElementById("drop1").addEventListener("drop", e => {
+  let data = e.dataTransfer.getData("text");
+  if(data === "hola") score++;
+});
+
+function calcular() {
+  score = 0;
+
+  if(document.querySelector('input[name="q1"]:checked')?.value == "1") score++;
+  if(document.getElementById("q2").value === "1") score++;
+  if(document.getElementById("q4").value === "1") score++;
+
+  if(document.getElementById("q5").value.replace(/\s/g,"") === "저는민수이에요") score++;
+
+  if(imgCorrect) score++;
+
+  if(document.getElementById("q7").value === "1") score++;
+
+  if(document.getElementById("q8").value.trim() === "학생") score++;
+
+  document.getElementById("resultado").innerHTML =
+    "✅ Puntaje final: <b>" + score + " / 8</b><br><br>" +
+    "📸 <b>Toma una captura de este resultado y súbela a Canvas</b>";
+}
+</script>
+
+</body>
+</html>
